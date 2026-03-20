@@ -55,8 +55,16 @@ public class SpringbootJpaApplication {
 //		itr.forEach(user->{System.out.println(user);});
 		
 		//Deleting the user
-		userRepository.deleteById(102);
-		System.out.println("Deleted");
+//		userRepository.deleteById(102);
+//		System.out.println("Deleted");
+		
+		//Custom Finder Methods
+		//https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html -----------PADHANE KE LIYE---------------
+		List<User> users = userRepository.findByName("Akash");
+		users.forEach(e->{System.out.println(e);});
+		
+		List<User> user = userRepository.findByNameAndCity("shibu", "Delhi");
+		user.forEach(e->{System.out.println(e);});
 	}
 
 }
